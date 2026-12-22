@@ -5,120 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Employee Attendance & Face Verification - Shree Om Construction</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 20px;
-      background: linear-gradient(135deg, #f0f4ff, #e6ecff);
-      color: #2c3e50;
-    }
-    .card {
-      max-width: 440px;
-      margin: 20px auto;
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-    .logo {
-      display: block;
-      max-width: 260px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 14px;
-      object-fit: contain;
-    }
-    .header-title {
-      margin-bottom: 14px;
-      font-weight: 700;
-      font-size: 20px;
-      color: #1a365d;
-    }
-    .name-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-      margin-bottom: 14px;
-    }
-    select {
-      flex: 1;
-      min-width: 0;
-      padding: 11px;
-      font-size: 15px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-    }
-    .btn-help {
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background-color: #f59e0b;
-      color: #1e293b;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .btn-help:hover {
-      background-color: #d97706;
-      color: #ffffff;
-    }
-    .camera-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      height: 260px;
-      margin: 0 auto;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    video {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-      display: block;
-    }
-    #guideOverlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-      display: block;
-    }
-    #status {
-      margin-top: 16px;
-      font-weight: 600;
-      font-size: 14px;
-      min-height: 24px;
-      word-break: break-word;
-    }
-    #loginTimeInfo {
-      margin-top: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #1a365d;
-      min-height: 18px;
-    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 20px; background: linear-gradient(135deg, #f0f4ff, #e6ecff); color: #2c3e50; }
+    .card { max-width: 440px; margin: 20px auto; background: #ffffff; padding: 24px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+    .logo { display: block; max-width: 260px; width: 100%; height: auto; margin: 0 auto 14px; object-fit: contain; }
+    .header-title { margin-bottom: 14px; font-weight: 700; font-size: 20px; color: #1a365d; }
+    .name-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; margin-bottom: 14px; }
+    select { flex: 1; min-width: 0; padding: 11px; font-size: 15px; border-radius: 8px; border: 1px solid #cbd5e1; background-color: #f8fafc; }
+    .btn-help { padding: 11px 14px; font-size: 14px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; background-color: #f59e0b; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
+    .btn-help:hover { background-color: #d97706; color: #ffffff; }
+    .camera-wrapper { position: relative; width: 100%; max-width: 360px; height: 260px; margin: 0 auto; border-radius: 12px; border: 2px solid #cbd5e1; background: #0f172a; overflow: hidden; }
+    video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+    #guideOverlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: block; }
+    #status { margin-top: 16px; font-weight: 600; font-size: 14px; min-height: 24px; word-break: break-word; }
+    #loginTimeInfo { margin-top: 6px; font-size: 13px; font-weight: 600; color: #1a365d; min-height: 18px; }
   </style>
 </head>
 <body>
   <div class="card">
     <img src="https://lh3.googleusercontent.com/d/1ol3Nw0KMQFcyMzdU6TGfS9OpNooxtDBg" alt="Shree Om Construction Logo" class="logo" />
-
     <div class="header-title">Attendance Sheet</div>
-
     <label for="employeeName"><strong>Select Employee Name:</strong></label>
     <div class="name-row">
       <select id="employeeName" onchange="onEmployeeSelected()">
@@ -144,12 +49,10 @@
       </select>
       <button type="button" class="btn-help" onclick="sendHelpMail()">Help</button>
     </div>
-
     <div class="camera-wrapper">
       <video id="video" autoplay playsinline muted></video>
       <canvas id="guideOverlay" width="360" height="260"></canvas>
     </div>
-
     <div id="status">Starting system...</div>
     <div id="loginTimeInfo"></div>
   </div>
@@ -162,16 +65,13 @@
     const MATCH_LIMIT = 0.50;
 
     // Uniform Days: 1 = Monday, 4 = Thursday, 6 = Saturday
-    const UNIFORM_DAYS = [1, 3, 4, 6];
+    const UNIFORM_DAYS = [1, 4, 6];
 
     let modelsLoaded = false;
     let isProcessing = false;
     let cachedLocation = null;
-
     let guideAnimFrame = null;
     let guideHideTimer = null;
-    let guideProgress = 0;
-    let guideColor = "#22c55e";
     let guideVisible = false;
     let bodyOutlinePoints = null;
 
@@ -183,12 +83,7 @@
     const tinyOpts = new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.5 });
 
     function formatNowTime() {
-      return new Date().toLocaleTimeString("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      });
+      return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
     }
 
     function saveAndShowTime(name, resolvedType) {
@@ -211,67 +106,48 @@
 
     function syncTrackingState(name, resolvedType) {
       try {
-        const isClockOut = resolvedType === "Clock Out";
-        localStorage.setItem("soc_tracking_active", isClockOut ? "0" : "1");
+        localStorage.setItem("soc_tracking_active", resolvedType === "Clock Out" ? "0" : "1");
         localStorage.setItem("soc_tracking_user", name);
       } catch (_) {}
     }
 
     function isUniformDayToday() {
-      const day = new Date().getDay();
-      return UNIFORM_DAYS.includes(day);
+      return UNIFORM_DAYS.includes(new Date().getDay());
     }
 
-    function detectUniformFromVideo() {
-      if (!video || video.readyState < 2) return false;
+    // Dark blue shirt + orange "Shree Om Construction" logo
+    function detectUniformFromVideo(box) {
+      const x = Math.max(0, box.x - box.width * 0.5);
+      const y = box.y + box.height * 1.35;
+      const w = Math.min(video.videoWidth - x, box.width * 2);
+      const h = Math.min(video.videoHeight - y, box.height * 1.2);
+      if (w <= 0 || h < box.height * 0.4) return null; // chhati disat nahi
 
       const c = document.createElement("canvas");
       c.width = 160;
-      c.height = 120;
+      c.height = Math.max(1, Math.round(160 * h / w));
       const ctx = c.getContext("2d");
-      ctx.drawImage(video, 0, 0, c.width, c.height);
+      ctx.drawImage(video, x, y, w, h, 0, 0, c.width, c.height);
 
-      const startX = Math.floor(c.width * 0.15);
-      const startY = Math.floor(c.height * 0.55);
-      const w = Math.floor(c.width * 0.70);
-      const h = Math.floor(c.height * 0.43);
-
-      const img = ctx.getImageData(startX, startY, w, h).data;
-      let totalPixels = 0;
-      let darkShirtPixels = 0;
-      let orangeLogoPixels = 0;
-
+      const img = ctx.getImageData(0, 0, c.width, c.height).data;
+      let darkBlue = 0, orange = 0;
       for (let i = 0; i < img.length; i += 4) {
-        const r = img[i];
-        const g = img[i + 1];
-        const b = img[i + 2];
-        totalPixels++;
-
-        const brightness = (r + g + b) / 3;
-        if (brightness < 85) {
-          darkShirtPixels++;
-        }
-
-        if (r > 140 && g > 40 && g < 155 && b < 85 && (r - b) > 75) {
-          orangeLogoPixels++;
-        }
+        const r = img[i], g = img[i + 1], b = img[i + 2];
+        if (b - r >= 12 && b >= g && (r + g + b) / 3 < 120) darkBlue++;
+        if (r > 140 && g > 40 && g < 155 && b < 100 && r - b > 70) orange++;
       }
-
-      if (totalPixels === 0) return false;
-      const darkRatio = darkShirtPixels / totalPixels;
-      const hasOrangeAccent = orangeLogoPixels >= 5;
-
-      return hasOrangeAccent || darkRatio >= 0.35;
+      const total = img.length / 4;
+      return darkBlue / total >= 0.35 && orange / total >= 0.003;
     }
 
-    function getUniformDetails() {
-      if (!isUniformDayToday()) {
-        return { flag: "N", label: "No" };
-      }
-      const worn = detectUniformFromVideo();
+    // U = uniform ghatla, N = nahi, O = uniform day nahi
+    function getUniformDetails(box) {
+      if (!isUniformDayToday()) return { flag: "O", label: "O - Uniform day nahi" };
+      const worn = detectUniformFromVideo(box);
+      if (worn === null) return null;
       return worn
-        ? { flag: "U", label: "You wear uniform" }
-        : { flag: "N", label: "No" };
+        ? { flag: "U", label: "Uniform ghatla aahe" }
+        : { flag: "N", label: "Uniform nahi" };
     }
 
     function getBodyOutlinePoints(w, h) {
@@ -287,7 +163,6 @@
         [0.55, 0.60, 0.59, 0.56, 0.65, 0.48, 0.65, 0.35],
         [0.65, 0.35, 0.65, 0.22, 0.62, 0.11, 0.50, 0.11]
       ];
-
       const steps = 28;
       segments.forEach(([x0, y0, cx1, cy1, cx2, cy2, x1, y1], segIdx) => {
         for (let i = 0; i <= steps; i++) {
@@ -307,33 +182,23 @@
       const ctx = guideCanvas.getContext("2d");
       const w = guideCanvas.width;
       const h = guideCanvas.height;
-
       ctx.clearRect(0, 0, w, h);
       if (!guideVisible || progress <= 0) return;
-
-      if (!bodyOutlinePoints) {
-        bodyOutlinePoints = getBodyOutlinePoints(w, h);
-      }
+      if (!bodyOutlinePoints) bodyOutlinePoints = getBodyOutlinePoints(w, h);
 
       const clamped = Math.max(0, Math.min(1, progress));
       const count = Math.max(2, Math.floor(bodyOutlinePoints.length * clamped));
-
       ctx.save();
       ctx.strokeStyle = color || "#22c55e";
       ctx.lineWidth = 4.5;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.setLineDash([]);
-      ctx.lineDashOffset = 0;
-
       ctx.beginPath();
       ctx.moveTo(bodyOutlinePoints[0][0], bodyOutlinePoints[0][1]);
       for (let i = 1; i < count; i++) {
         ctx.lineTo(bodyOutlinePoints[i][0], bodyOutlinePoints[i][1]);
       }
-      if (clamped >= 0.999) {
-        ctx.closePath();
-      }
+      if (clamped >= 0.999) ctx.closePath();
       ctx.stroke();
       ctx.restore();
     }
@@ -341,19 +206,12 @@
     function startBodyGuideAnimation(color = "#22c55e", durationMs = 1500) {
       cancelAnimationFrame(guideAnimFrame);
       clearTimeout(guideHideTimer);
-
       guideVisible = true;
-      guideColor = color;
-      guideProgress = 0;
-
       const startTime = performance.now();
       function step(now) {
-        const elapsed = now - startTime;
-        guideProgress = Math.min(1, elapsed / durationMs);
-        drawFaceGuide(guideColor, guideProgress);
-        if (guideProgress < 1) {
-          guideAnimFrame = requestAnimationFrame(step);
-        }
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        drawFaceGuide(color, progress);
+        if (progress < 1) guideAnimFrame = requestAnimationFrame(step);
       }
       guideAnimFrame = requestAnimationFrame(step);
     }
@@ -361,26 +219,16 @@
     function finishBodyGuideAnimation(color = "#22c55e", hideAfterMs = 700) {
       cancelAnimationFrame(guideAnimFrame);
       clearTimeout(guideHideTimer);
-
       guideVisible = true;
-      guideColor = color;
-      guideProgress = 1;
-      drawFaceGuide(guideColor, 1);
-
-      guideHideTimer = setTimeout(() => {
-        clearBodyGuide();
-      }, hideAfterMs);
+      drawFaceGuide(color, 1);
+      guideHideTimer = setTimeout(clearBodyGuide, hideAfterMs);
     }
 
     function clearBodyGuide() {
       cancelAnimationFrame(guideAnimFrame);
       clearTimeout(guideHideTimer);
-
       guideVisible = false;
-      guideProgress = 0;
-      if (guideCanvas) {
-        guideCanvas.getContext("2d").clearRect(0, 0, guideCanvas.width, guideCanvas.height);
-      }
+      if (guideCanvas) guideCanvas.getContext("2d").clearRect(0, 0, guideCanvas.width, guideCanvas.height);
     }
 
     function showStatus(msg, color) {
@@ -394,9 +242,7 @@
         showStatus("⚠️ Please select an employee name first and then click Help.", "red");
         return;
       }
-
       showStatus("📩 Sending Profile Reset Approval email for '" + selectedEmployee + "'...", "#d97706");
-
       try {
         await fetch(WEB_APP_URL, {
           method: "POST",
@@ -418,10 +264,7 @@
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          cachedLocation = {
-            lat: pos.coords.latitude.toFixed(6),
-            lng: pos.coords.longitude.toFixed(6)
-          };
+          cachedLocation = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
         },
         () => {},
         { enableHighAccuracy: false, timeout: 5000, maximumAge: 60000 }
@@ -433,11 +276,9 @@
       showStatus("Starting camera and face models...", "#d35400");
       warmUpLocation();
       await Promise.all([startCamera(), loadFaceModels()]);
-
       if (!modelsLoaded) return;
 
-      const params = new URLSearchParams(window.location.search);
-      const urlEmp = (params.get("emp") || "").trim();
+      const urlEmp = (new URLSearchParams(window.location.search).get("emp") || "").trim();
       if (urlEmp) {
         const matchOption = Array.from(empSelect.options).find(
           (opt) => opt.value.toLowerCase() === urlEmp.toLowerCase()
@@ -448,17 +289,15 @@
           return;
         }
       }
-
       showStatus("✅ Ready! Select your name.", "green");
     });
 
     async function startCamera() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
+        video.srcObject = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: "user", width: { ideal: 320 }, height: { ideal: 240 } },
           audio: false
         });
-        video.srcObject = stream;
       } catch (err) {
         clearBodyGuide();
         showStatus("❌ Unable to start camera. Please allow camera permission.", "red");
@@ -467,9 +306,7 @@
 
     async function loadFaceModels() {
       try {
-        if (typeof faceapi === "undefined") {
-          throw new Error("faceapi not loaded");
-        }
+        if (typeof faceapi === "undefined") throw new Error("faceapi not loaded");
         await Promise.all([
           faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
           faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
@@ -494,12 +331,8 @@
         }
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            const loc = {
-              lat: pos.coords.latitude.toFixed(6),
-              lng: pos.coords.longitude.toFixed(6)
-            };
-            cachedLocation = loc;
-            resolve(loc);
+            cachedLocation = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
+            resolve(cachedLocation);
           },
           (err) => {
             if (err && err.code === 1) {
@@ -520,33 +353,25 @@
         showStatus("⏳ Models are loading, please wait 2 seconds...", "#d35400");
         return null;
       }
-
       let detection = null;
       for (let i = 0; i < 3; i++) {
-        detection = await faceapi
-          .detectSingleFace(video, tinyOpts)
-          .withFaceLandmarks()
-          .withFaceDescriptor();
+        detection = await faceapi.detectSingleFace(video, tinyOpts).withFaceLandmarks().withFaceDescriptor();
         if (detection) break;
         await new Promise((r) => setTimeout(r, 150));
       }
-
       if (!detection) {
         clearBodyGuide();
         showStatus("⚠️ Face not clearly visible! Look straight ahead and select your name again.", "red");
         return null;
       }
-
       const canvas = document.createElement("canvas");
       canvas.width = 200;
       canvas.height = 150;
       canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      const imageBase64 = canvas.toDataURL("image/jpeg", 0.4);
-
       return {
         descriptor: Array.from(detection.descriptor),
-        image: imageBase64
+        image: canvas.toDataURL("image/jpeg", 0.4),
+        box: detection.detection.box
       };
     }
 
@@ -562,9 +387,7 @@
       try {
         const res = await fetch(WEB_APP_URL + "?action=getStatus&name=" + encodeURIComponent(name));
         const json = await res.json();
-        if (json && (json.nextType === "Clock Out" || json.hasOpenClockIn === true)) {
-          return "Clock Out";
-        }
+        if (json && (json.nextType === "Clock Out" || json.hasOpenClockIn === true)) return "Clock Out";
       } catch (_) {}
       return "Clock In";
     }
@@ -588,8 +411,6 @@
     async function runInstantAttendance(name) {
       if (isProcessing) return;
       isProcessing = true;
-
-      // Start drawing green body outline when employee selects name
       startBodyGuideAnimation("#22c55e", 1500);
       showStatus("⚡ Verifying '" + name + "'...", "#2980b9");
 
@@ -599,17 +420,21 @@
           showStatus("❌ Please add the Apps Script /exec URL in the code.", "red");
           return;
         }
-
         const [loc, liveData, resolvedType, faceRes] = await Promise.all([
           getCurrentLocation(),
           getLiveFaceData(),
           detectNextTypeFromServer(name),
           fetch(WEB_APP_URL + "?action=getFace&name=" + encodeURIComponent(name))
         ]);
-
         if (!liveData) return;
 
-        const uniformInfo = getUniformDetails();
+        const uniformInfo = getUniformDetails(liveData.box);
+        if (!uniformInfo) {
+          clearBodyGuide();
+          empSelect.value = "";
+          showStatus("⚠️ Thode maage ubhe raha, chhati disu dya, ani naav punha select kara.", "red");
+          return;
+        }
 
         const payloadBase = {
           name: name,
@@ -621,45 +446,24 @@
         };
 
         const faceJson = await faceRes.json();
+        let body;
+        let successText;
 
         if (!faceJson.exists) {
-          await fetch(WEB_APP_URL, {
-            method: "POST",
-            body: JSON.stringify({
-              action: "saveFaceAndAttendance",
-              descriptor: liveData.descriptor,
-              ...payloadBase
-            })
-          });
-          syncTrackingState(name, resolvedType);
-          saveAndShowTime(name, resolvedType);
-
-          if (resolvedType === "Clock Out") {
+          body = { action: "saveFaceAndAttendance", descriptor: liveData.descriptor, ...payloadBase };
+          successText = "Face saved & " + resolvedType;
+        } else {
+          const savedDescriptor = JSON.parse(faceJson.descriptor);
+          if (getFaceDistance(savedDescriptor, liveData.descriptor) > MATCH_LIMIT) {
             clearBodyGuide();
-          } else {
-            finishBodyGuideAnimation("#22c55e", 700);
+            showStatus("❌ Face does not match '" + name + "'!", "red");
+            return;
           }
-
-          showStatus("✅ " + name + " — Face saved & " + resolvedType + " successful! (" + uniformInfo.label + ")", "green");
-          return;
+          body = { action: "markAttendance", ...payloadBase };
+          successText = resolvedType;
         }
 
-        const savedDescriptor = JSON.parse(faceJson.descriptor);
-        const distance = getFaceDistance(savedDescriptor, liveData.descriptor);
-
-        if (distance > MATCH_LIMIT) {
-          clearBodyGuide();
-          showStatus("❌ Face does not match '" + name + "'!", "red");
-          return;
-        }
-
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "markAttendance",
-            ...payloadBase
-          })
-        });
+        await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(body) });
         syncTrackingState(name, resolvedType);
         saveAndShowTime(name, resolvedType);
 
@@ -668,8 +472,7 @@
         } else {
           finishBodyGuideAnimation("#22c55e", 700);
         }
-
-        showStatus("✅ " + name + " — " + resolvedType + " successful! (" + uniformInfo.label + ")", "green");
+        showStatus("✅ " + name + " — " + successText + " successful! (" + uniformInfo.label + ")", "green");
       } catch (error) {
         clearBodyGuide();
         showStatus("❌ " + error.message, "red");
